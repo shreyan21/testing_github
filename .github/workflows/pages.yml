@@ -1,0 +1,22 @@
+on: 
+   push: 
+     branches: [master]
+
+jobs: 
+    CI-CD:
+      runs-on: ubuntu-latest
+
+      steps: 
+        - name: Downloading code
+          uses: actions/checkout@v4
+         
+        - name: Checking the path
+          run: |
+            pwd
+
+
+        
+    
+          
+
+
