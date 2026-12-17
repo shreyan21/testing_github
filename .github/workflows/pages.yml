@@ -4,7 +4,7 @@ on:
 
 jobs: 
     CI-CD:
-      environment: my-env
+      
       permissions:
         id-token: write
         contents: read
@@ -27,7 +27,7 @@ jobs:
             role-to-assume: ${{secrets.ECR_ACCESS}}
 
         - name: Logging into AWS ECR
-          id: ecr-login
+          
           uses: aws-actions/amazon-ecr-login@v2
         
 
