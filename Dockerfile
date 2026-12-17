@@ -1,7 +1,7 @@
 FROM node:18.16.0-alpine3.18 as builder
 WORKDIR /app
 COPY ./package*.json ./
-RUN npm run install
+RUN npm ci
 COPY . .
 RUN npm run build
 
