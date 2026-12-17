@@ -4,6 +4,7 @@ on:
 
 jobs: 
     CI-CD:
+      environment: my-env
       permissions:
         id-token: write
         contents: read
@@ -18,19 +19,27 @@ jobs:
         - name: Downloading docker builder
           uses: docker/setup-buildx-action@v4
 
-        - name: Logging into AWS ECR
+        - name: Logging into AWS
+          
           uses: aws-actions/configure-aws-credentials@v4
           with:
             aws-region: ap-south-1
             role-to-assume: ${{secrets.ECR_ACCESS}}
 
+        - name: Logging into AWS ECR
+          id: ecr-login
+          uses: aws-actions/amazon-ecr-login@v2
+        
+
+
 
         - name: Building docker image
+          
           uses: docker/build-push-action@v7
           with:
             context: .
             push: true
-            tags: my-img:latest
+            tags: ${{steps.ecr-login.outputs.registry}}:v1
 
 
           
