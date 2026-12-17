@@ -39,7 +39,7 @@ jobs:
           with:
             context: .
             push: true
-            tags: ${{steps.ecr-login.outputs.registry}}/githubecr:v1
+            tags: ${{secrets.ECR_REPO}}:v1
 
 
           
